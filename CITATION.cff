@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use SitCom, please cite our NeurIPS 2026 paper."
+title: "SitCom: Scaling Egocentric Multi-Party Spoken Dialogue for Situated Communication Assistance"
+type: software
+license: MIT
+authors:
+  - family-names: Yun
+    given-names: Heeseung
+  - family-names: Lee
+    given-names: Sehun
+  - family-names: Woo
+    given-names: Sang Hoon
+  - family-names: Nam
+    given-names: Yoonji
+  - family-names: Huang
+    given-names: Sung-Feng
+  - family-names: Yang
+    given-names: Chao-Han Huck
+  - family-names: Kim
+    given-names: Gunhee

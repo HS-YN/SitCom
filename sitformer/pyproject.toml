@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitformer-rst"
+version = "1.0.0"
+description = "Sitformer: audio perception, Rich Situated Transcription and on-demand Responder"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["licenses/MIT.txt", "licenses/Apache-2.0.txt"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "torch>=2.8,<2.9", "safetensors>=0.5", "huggingface_hub>=0.36", "omegaconf", "soundfile", "PyYAML"]
+
+[project.optional-dependencies]
+runtime = [
+    # The upstream [asr] extra pins Transformers 4.57; preserve the tested 4.49
+    # pathway with narrow extras and explicit core dependencies instead.
+    "nemo_toolkit[asr-only,common-only]==2.7.1",
+    "transformers==4.49.0", "huggingface_hub==0.36.2", "numpy==2.2.6",
+    "hydra-core==1.3.2", "lightning==2.4.0", "pytorch-lightning==2.5.3",
+    "torchmetrics==1.8.1", "peft==0.16.0", "librosa==0.11.0",
+    "pyannote.core==6.0.1", "pyannote.metrics==4.0.0", "lhotse==1.32.2",
+    "cloudpickle", "fiddle==0.3.0", "webdataset>=0.2.86",
+    # NeMo imports IPython.display and the OneLogger callback when loading ASR models.
+    "ipython==8.39.0", "cuda-python==12.9.10",
+    "nv_one_logger_core==2.3.1", "nv_one_logger_training_telemetry==2.3.1",
+    "nv_one_logger_pytorch_lightning_integration==2.3.1",
+]
+qwen = ["transformers==5.12.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+sitformer-infer = "sitformer.infer:main"
+sitformer-answer = "sitformer.answer_qwen:main"
